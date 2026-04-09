@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SDRS: Synthetic Designed Experiments for Diagnosing Vision Model Failures</title>
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Source+Serif+Pro:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --accent-color: #27ae60;
+            --text-color: #34495e;
+            --bg-color: #fff;
+            --max-width: 1000px;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--bg-color);
+            margin: 0;
+            padding: 0;
+        }
+        header {
+            padding: 4rem 2rem 2rem;
+            text-align: center;
+            background: linear-gradient(to bottom, #e8f5e9, #fff);
+        }
+        h1 {
+            font-family: 'Source Serif Pro', serif;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+        }
+        .authors {
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+        }
+        .affiliation {
+            font-style: italic;
+            color: #666;
+        }
+        .venue {
+            margin-top: 1rem;
+            font-weight: 600;
+            color: var(--accent-color);
+        }
+        main {
+            max-width: var(--max-width);
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        section {
+            margin-bottom: 4rem;
+        }
+        h2 {
+            font-family: 'Source Serif Pro', serif;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 0.5rem;
+            margin-top: 2rem;
+        }
+        .abstract {
+            background: #f1f8e9;
+            padding: 2rem;
+            border-radius: 8px;
+            font-style: italic;
+            margin-bottom: 3rem;
+            border-left: 5px solid var(--accent-color);
+        }
+        .figure {
+            text-align: center;
+            margin: 2.5rem 0;
+        }
+        .figure img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 4px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        .caption {
+            margin-top: 1rem;
+            font-size: 0.95rem;
+            color: #555;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .links {
+            margin-top: 2rem;
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+        .links a {
+            text-decoration: none;
+            color: var(--accent-color);
+            font-weight: 600;
+            border: 1px solid var(--accent-color);
+            padding: 0.6rem 1.2rem;
+            border-radius: 4px;
+            transition: all 0.3s;
+        }
+        .links a:hover {
+            background: var(--accent-color);
+            color: #fff;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 2rem 0;
+            font-size: 0.9rem;
+        }
+        th, td {
+            padding: 0.75rem;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+        th {
+            background-color: #f8f9fa;
+            font-weight: 600;
+        }
+        tr:hover {
+            background-color: #fcfcfc;
+        }
+        .highlight {
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+        .theory-box {
+            background: #fdfdfd;
+            border: 1px solid #eee;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin: 1.5rem 0;
+        }
+        footer {
+            text-align: center;
+            padding: 3rem;
+            color: #888;
+            font-size: 0.85rem;
+            border-top: 1px solid #eee;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Synthetic Designed Experiments for Diagnosing Vision Model Failures</h1>
+    <div class="authors"><strong>Krisanu Sarkar</strong></div>
+    <div class="affiliation">Indian Institute of Technology Bombay</div>
+    <div class="venue">Under Review at CVPR SynData4CV 2026</div>
+    <div class="links">
+        <a href="https://drive.google.com/file/d/1l32HRYoGxz9yoyT-gTstpGOdKqIhWHTw/view?usp=sharing" target="_blank" style="background-color: var(--accent-color); color: white;">Paper (PDF on Drive)</a>
+        <a href="https://github.com/krisanu801/SDRS" target="_blank">Code & Data</a>
+        <a href="https://arxiv.org/search/cs?query=Sarkar%2C+Krisanu&searchtype=author&abstracts=show&order=-announced_date_first&size=50" target="_blank">ArXiv Profile</a>
+    </div>
+</header>
+
+<main>
+    <section class="abstract">
+        <h2>Abstract</h2>
+        <p>
+            Current synthetic data pipelines for computer vision generate images without diagnosing what the downstream model actually needs. We propose <strong>Synthetic Designed Experiments for Representational Sufficiency (SDRS)</strong>, a principled framework based on the statistical theory of <strong>Design of Experiments (DoE)</strong>. SDRS treats the downstream model as a black-box system and the synthetic generator as an experimental apparatus. Using fractional factorial designs, SDRS efficiently audits a model's factor-sensitivity profile via <strong>ANOVA decomposition</strong>, identifying coverage failures (Type I gaps) and spurious dependencies (Type II gaps).
+        </p>
+    </section>
+
+    <section>
+        <h2>Theoretical Framework: ANOVA Decomposition</h2>
+        <div class="theory-box">
+            <p>
+                SDRS leverages the <strong>Analysis of Variance (ANOVA)</strong> to decompose the model's response (e.g., loss or accuracy) into contributions from individual scene factors and their interactions. For a set of factors \(\{F_1, F_2, \dots, F_n\}\), the total variance in model performance is partitioned as:
+            </p>
+            <div class="math-block">
+                \[ SS_{total} = \sum_{i} SS_{F_i} + \sum_{i<j} SS_{F_i \times F_j} + SS_{error} \]
+            </div>
+            <p>
+                A high <strong>F-statistic</strong> for a specific factor indicates that the model is highly sensitive to that factor, revealing potential representational gaps or biases.
+            </p>
+        </div>
+        <ul>
+            <li><strong>Type I Gaps:</strong> Coverage failures where the model lacks representational sufficiency for certain factor levels.</li>
+            <li><strong>Type II Gaps:</strong> Reliance on spurious nuisance dependencies (e.g., background shortcuts).</li>
+        </ul>
+    </section>
+
+    <section>
+        <h2>Experiment 1: Diagnostic on dSprites</h2>
+        <p>
+            We planted specific biases in a dSprites-based dataset to test if SDRS could detect them. The audit correctly identified both gap types, and targeted data improved accuracy significantly.
+        </p>
+        <div class="figure">
+            <img src="exp1.png" alt="dSprites Experiment Results">
+            <div class="caption"><strong>Figure 1: ANOVA Audit on dSprites.</strong> The F-statistics reveal high sensitivity to shape and orientation before correction, which is mitigated after targeted synthetic data intervention.</div>
+        </div>
+        <h3>Accuracy Comparison</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Condition</th>
+                    <th>Accuracy</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>No Synthetic Data (Baseline)</td><td>47.4%</td></tr>
+                <tr><td>Random Synthetic Data</td><td>53.8%</td></tr>
+                <tr><td>Domain Randomization</td><td>53.5%</td></tr>
+                <tr class="highlight"><td><strong>SDRS (Targeted)</strong></td><td><strong>79.0%</strong></td></tr>
+            </tbody>
+        </table>
+    </section>
+
+    <section>
+        <h2>Experiment 2: Dense Segmentation</h2>
+        <p>
+            In a procedural scene segmentation task, SDRS detected background-complexity shortcuts that limited model generalization.
+        </p>
+        <div class="figure">
+            <img src="exp2.png" alt="Segmentation Experiment Results">
+            <div class="caption"><strong>Figure 2: Segmentation Audit.</strong> The audit identifies background complexity as a major factor influencing model performance (Type II gap).</div>
+        </div>
+        <h3>mIoU Performance</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Method</th>
+                    <th>mIoU</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>Baseline</td><td>0.332</td></tr>
+                <tr><td>Random Sampling</td><td>0.976</td></tr>
+                <tr class="highlight"><td><strong>SDRS (Targeted)</strong></td><td><strong>0.998</strong></td></tr>
+            </tbody>
+        </table>
+    </section>
+
+    <section>
+        <h2>Experiment 3: Entanglement Detection</h2>
+        <p>
+            SDRS can also be used to audit the generator itself, identifying cross-factor contamination in imperfect synthetic pipelines.
+        </p>
+        <div class="figure">
+            <img src="exp3.png" alt="Entanglement Detection Results">
+            <div class="caption"><strong>Figure 3: Entanglement Audit.</strong> The ANOVA decomposition identifies "leaked" factors where the generator fails to maintain independent control over scene parameters.</div>
+        </div>
+    </section>
+
+    <section>
+        <h2>Conclusion</h2>
+        <p>
+            SDRS transforms synthetic data generation from a "hit-or-miss" random process into a principled diagnostic tool. By applying Design of Experiments to vision models, we can systematically identify and fix representational failures, leading to more robust and reliable AI systems.
+        </p>
+    </section>
+</main>
+
+<footer>
+    &copy; 2026 Krisanu Sarkar. Built for CVPR SynData4CV 2026.
+</footer>
+
+</body>
+</html>
