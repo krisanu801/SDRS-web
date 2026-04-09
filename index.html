@@ -174,7 +174,7 @@
                 SDRS leverages the <strong>Analysis of Variance (ANOVA)</strong> to decompose the model's response (e.g., loss or accuracy) into contributions from individual scene factors and their interactions. For a set of factors \(\{F_1, F_2, \dots, F_n\}\), the total variance in model performance is partitioned as:
             </p>
             <div class="math-block">
-                \[ SS_{total} = \sum_{i} SS_{F_i} + \sum_{i<j} SS_{F_i \times F_j} + SS_{error} \]
+                \[ SS_{\text{total}} = \sum_{i} SS_{F_i} + \sum_{i < j} SS_{F_i \times F_j} + SS_{\text{error}} \]
             </div>
             <p>
                 A high <strong>F-statistic</strong> for a specific factor indicates that the model is highly sensitive to that factor, revealing potential representational gaps or biases.
